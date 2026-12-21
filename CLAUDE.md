@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Dependency Track MCP Server - A Model Context Protocol (MCP) server enabling AI assistants to interact with OWASP Dependency Track for software composition analysis. Python 3.10+, uses FastMCP framework.
+Dependency Track MCP Server - A Model Context Protocol (MCP) server enabling AI assistants to interact with OWASP Dependency Track for software composition analysis. Python 3.11+, uses FastMCP framework.
 
 ## Commands
 

@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.11', '3.12']
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
     
     steps:
     - uses: actions/checkout@v7
@@ -40,14 +40,14 @@ jobs:
         pytest tests/ -v --tb=short --cov=src/dependency_track_mcp --cov-report=xml --cov-report=html --cov-report=term
     
     - name: Upload coverage reports to Codecov
-      if: matrix.python-version == '3.11'
+      if: matrix.python-version == '3.15'
       uses: codecov/codecov-action@v7
       with:
         fail_ci_if_error: false
         files: ./coverage.xml
     
     - name: Upload HTML coverage report
-      if: matrix.python-version == '3.11'
+      if: matrix.python-version == '3.15'
       uses: actions/upload-artifact@v7
       with:
         name: coverage-report-html
@@ -64,7 +64,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version: '3.11'
+        python-version: '3.15'
     
     - name: Install build dependencies
       run: |

@@ -208,10 +208,12 @@ def main():
             transport="http",
             host=settings.server_host,
             port=settings.server_port,
-            ssl_certfile=certfile,
-            ssl_keyfile=keyfile,
-            ssl_ca_certs=ca_certs,
-            ssl_keyfile_password=settings.server_tls_keyfile_password,
+            uvicorn_config={
+                "ssl_certfile": certfile,
+                "ssl_keyfile": keyfile,
+                "ssl_ca_certs": ca_certs,
+                "ssl_keyfile_password": settings.server_tls_keyfile_password,
+            },
         )
     finally:
         # Ensure cleanup runs

@@ -27,6 +27,14 @@ def get_registered_tools(mcp) -> list[Any]:
             if tools:
                 return tools
 
+    # FastMCP 4.x: tools live in the local provider's component registry
+    provider = getattr(mcp, "_local_provider", None)
+    if provider is not None:
+        components = _normalize_tools(getattr(provider, "_components", None))
+        tools = [c for c in components if hasattr(c, "fn")]
+        if tools:
+            return tools
+
     for attr in (
         "tools",
         "_tools",
