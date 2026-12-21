@@ -4,7 +4,7 @@
 [![Code Coverage](https://img.shields.io/badge/code%20coverage-100%25-brightgreen)](https://github.com/secprog/dependency-track-mcp)
 [![API Coverage](https://img.shields.io/badge/API%20coverage-100%25-brightgreen)](https://github.com/secprog/dependency-track-mcp)
 [![Code Quality](https://img.shields.io/badge/ruff-passing-brightgreen)](https://github.com/secprog/dependency-track-mcp)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/secprog/dependency-track-mcp)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://github.com/secprog/dependency-track-mcp)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 An MCP (Model Context Protocol) server for [OWASP Dependency Track](https://dependencytrack.org/) - enabling AI assistants to interact with your Software Composition Analysis platform.

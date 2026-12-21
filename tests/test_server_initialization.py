@@ -162,6 +162,35 @@ class TestMainFailures:
                         # Verify cleanup was called via asyncio.run
                         # Note: This is tricky to test without mocking asyncio
 
+    def test_main_passes_tls_options_via_uvicorn_config(self):
+        """Test main() passes TLS options to FastMCP through uvicorn_config."""
+        with patch("dependency_track_mcp.server.get_settings") as mock_get_settings:
+            mock_settings = MagicMock()
+            mock_get_settings.return_value = mock_settings
+            mock_settings.url = "https://example.com"
+            mock_settings.verify_ssl = True
+            mock_settings.server_host = "localhost"
+            mock_settings.server_port = 8000
+            mock_settings.server_tls_keyfile_password = "secret"
+            mock_settings.get_required_scopes.return_value = {"read:projects"}
+
+            with patch("dependency_track_mcp.server.materialize_tls_files") as mock_materialize:
+                mock_materialize.return_value = ("cert.pem", "key.pem", "ca.pem")
+
+                with patch("dependency_track_mcp.server.mcp.run") as mock_run:
+                    with patch("dependency_track_mcp.server.cleanup", new_callable=AsyncMock):
+                        main()
+
+                call_kwargs = mock_run.call_args.kwargs
+                assert call_kwargs["transport"] == "http"
+                assert "ssl_certfile" not in call_kwargs
+                assert call_kwargs["uvicorn_config"] == {
+                    "ssl_certfile": "cert.pem",
+                    "ssl_keyfile": "key.pem",
+                    "ssl_ca_certs": "ca.pem",
+                    "ssl_keyfile_password": "secret",
+                }
+
 
 class TestCleanup:
     """Test cleanup function."""

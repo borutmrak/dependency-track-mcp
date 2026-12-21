@@ -5,7 +5,7 @@ Covers lines 172-183, 335-336, 357-380, 385-386.
 
 import base64
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -28,7 +28,7 @@ def create_jwt_token(
     **extra_claims,
 ) -> str:
     """Create a valid-looking JWT token for testing."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     iat = int(now.timestamp())
     exp = int((now + timedelta(seconds=exp_offset)).timestamp())
 
@@ -63,8 +63,8 @@ class TestValidateTokenExpiration:
 
         payload = JWTPayload(
             sub="user123",
-            iat=int(datetime.now(timezone.utc).timestamp()),
-            exp=int((datetime.now(timezone.utc) + timedelta(hours=1)).timestamp()),
+            iat=int(datetime.now(UTC).timestamp()),
+            exp=int((datetime.now(UTC) + timedelta(hours=1)).timestamp()),
         )
 
         # Should not raise
@@ -78,7 +78,7 @@ class TestValidateTokenExpiration:
         )
 
         # Token expired 1 hour ago
-        exp_time = datetime.now(timezone.utc) - timedelta(hours=1)
+        exp_time = datetime.now(UTC) - timedelta(hours=1)
         payload = JWTPayload(
             sub="user123",
             iat=int((exp_time - timedelta(hours=2)).timestamp()),
@@ -96,7 +96,7 @@ class TestValidateTokenExpiration:
         )
 
         # Token expiring right now
-        now = datetime.now(timezone.utc).replace(microsecond=0)
+        now = datetime.now(UTC).replace(microsecond=0)
         payload = JWTPayload(
             sub="user123",
             iat=int((now - timedelta(hours=1)).timestamp()),
@@ -143,9 +143,9 @@ class TestValidateTokenMethod:
 
             with patch("dependency_track_mcp.oauth.jwt.decode") as mock_decode:
                 # First call fails, second call succeeds
-                from datetime import datetime, timezone
+                from datetime import datetime
 
-                now = datetime.now(timezone.utc)
+                now = datetime.now(UTC)
 
                 successful_claims = {
                     "sub": "user123",
@@ -223,7 +223,7 @@ class TestValidateTokenMethod:
         )
 
         jwks_data = {"keys": []}
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         claims = {
             "sub": "user123",
             "iss": "https://auth.example.com",
@@ -255,7 +255,7 @@ class TestValidateTokenMethod:
         )
 
         jwks_data = {"keys": []}
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         claims = {
             "sub": "user123",
             "iss": "https://auth.example.com",
@@ -289,7 +289,7 @@ class TestValidateTokenMethod:
         )
 
         jwks_data = {"keys": []}
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         claims = {
             "sub": "user123",
             "iss": "https://auth.example.com",
@@ -323,7 +323,7 @@ class TestValidateTokenMethod:
         )
 
         jwks_data = {"keys": []}
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         iat_ts = int(now.timestamp())
         exp_ts = int((now + timedelta(hours=1)).timestamp())
 
@@ -364,7 +364,7 @@ class TestValidateTokenMethod:
         )
 
         jwks_data = {"keys": []}
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         claims = {
             "sub": "user123",
             "iss": "https://auth.example.com",
@@ -393,7 +393,7 @@ class TestValidateTokenMethod:
         )
 
         jwks_data = {"keys": []}
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         claims = {
             "sub": "user123",
             "iss": "https://auth.example.com",

@@ -2,7 +2,7 @@
 
 import base64
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
 
@@ -24,9 +24,9 @@ def create_valid_jwt_token(
 
     Note: This is NOT cryptographically signed, only for structure testing.
     """
-    from datetime import timedelta, timezone
+    from datetime import timedelta
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     iat = int(now.timestamp())
     exp = int((now + timedelta(seconds=exp_offset)).timestamp())
 
